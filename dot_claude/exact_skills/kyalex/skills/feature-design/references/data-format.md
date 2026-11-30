@@ -35,7 +35,7 @@ window.FEATURE = {
     right: { label: "Reads from, writes to", nodes: [["Audit log", "preference changes (DEP-2)"]] }
   },                                          // node: [title, small, systemKey?]
 
-  decisions: { sub: "…" },                    // optional intro override for the Decisions tab
+  decisions: { sub: "…", spec: "FDD" },       // optional intro override; spec names the spec document (default "spec")
   questions: [{
     id: "quiet-hours",                        // stable slug: DOM id and the saved decision's key. Never rename it.
     n: "PQ-4",                                // display id; renumbering is safe
@@ -44,8 +44,11 @@ window.FEATURE = {
     ctx: "Facts from the code and sources, with <code>names</code>.",
     refs: ["REQ-4", "ADR-2"],                 // free-text chips
     needs: ["user-key"],                      // questions to decide first; drives the grilling order
-    opts: [["a", "Client hides alerts; Notify stores the hours", "What this option costs or implies."],
-           ["b", "Notify holds sends until quiet hours end", "…"]],
+    spec: "What the spec says on this question, with section numbers.",   // optional; shown under ctx as "<spec>: …"
+    opts: [["a", "Client hides alerts; Notify stores the hours", "What this option costs or implies.", "in"],
+           ["b", "Notify holds sends until quiet hours end", "…"]],   // optional 4th: how the option stands against the spec:
+                                              // "in" (the spec states it or lists it), "fits" (meets its rules, unnamed),
+                                              // "against" (breaks one of its rules), "none" (the spec is silent)
     rec: "a",
     why: "Why the recommendation wins."
   }],                                         // "blocks" is derived from chunk waits; never write it

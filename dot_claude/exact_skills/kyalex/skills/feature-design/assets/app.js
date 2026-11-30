@@ -40,6 +40,8 @@ let filter = "all", store = null, userNs = null, myId = null, writable = true;
 const isDone = id => !!decisions[id] && decisions[id].state === "decided";
 const openOf = list => (list || []).filter(w => !isDone(w));
 const optLabel = (q, k) => { const o = q.opts.find(x => x[0] === k); return o ? txt(o[1]) : k; };
+const SPEC = (F.decisions && F.decisions.spec) || "spec";
+const FIT = { in: "In", fits: "Fits", against: "Against", none: "Not in" };
 
 /* ---------- layout ---------- */
 const has = x => !!(x && x.length);
@@ -164,11 +166,13 @@ function questionCard(q) {
   const gist = el("div", "cx-gist"); gist.dataset.r = "gist";
   summ.append(head, gist); card.append(summ, body);
   body.append(el("p", "ctx", q.ctx || ""));
+  if (q.spec) body.append(el("p", "spec", `<b>${esc(cap(SPEC))}:</b> ${q.spec}`));
   const refs = el("div", "refs"); refs.dataset.r = "refs"; body.append(refs);
   const opts = el("div", "opts"); opts.setAttribute("role", "radiogroup"); opts.setAttribute("aria-label", txt(q.t));
-  q.opts.forEach(([key, label, note]) => {
+  q.opts.forEach(([key, label, note, fit]) => {
     const b = el("button", "opt"); b.type = "button"; b.setAttribute("role", "radio"); b.dataset.k = key;
-    b.innerHTML = `<i class="odot" aria-hidden="true"></i><div><b>${label}</b>${key === q.rec ? '<em class="rec">Recommended</em>' : ""}${note ? `<span>${note}</span>` : ""}</div>`;
+    const tag = FIT[fit] ? `<em class="fit ${fit}">${esc(FIT[fit] + " " + SPEC)}</em>` : "";
+    b.innerHTML = `<i class="odot" aria-hidden="true"></i><div><b>${label}</b>${key === q.rec ? '<em class="rec">Recommended</em>' : ""}${tag}${note ? `<span>${note}</span>` : ""}</div>`;
     b.addEventListener("click", () => { pick[q.id] = key; paintQuestion(q); });
     opts.append(b);
   });

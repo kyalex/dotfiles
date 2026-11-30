@@ -24,6 +24,7 @@ const arr = x => Array.isArray(x) ? x : [];
 const PALETTE = ["blue", "amber", "purple", "teal", "rose", "slate"];
 const TABS = ["overview", "decisions", "api", "data", "tasks", "order", "open", "facts", "glossary"];
 const SLUG = /^[a-z0-9][a-z0-9-]*$/;
+const FITS = ["in", "fits", "against", "none"];
 
 function keyed(list, what, extra) {
   const seen = new Set();
@@ -61,6 +62,7 @@ Q.forEach((q, i) => {
   if (keys.some(k => !k) || new Set(keys).size !== keys.length) err(`${at}: option keys must be present and unique`);
   if (!keys.includes(q.rec)) err(`${at}: rec "${q.rec}" is not one of its options`);
   if ("blocks" in q) err(`${at}: drop "blocks"; it is derived from chunk waits`);
+  arr(q.opts).forEach(o => { if (Array.isArray(o) && o[3] != null && !FITS.includes(o[3])) err(`${at}: option ${o[0]} fit must be one of ${FITS.join(", ")}`); });
 });
 Q.forEach(q => arr(q.needs).forEach(w => { if (!QBY[w]) err(`question ${q.id}: needs unknown question "${w}"`); if (w === q.id) err(`question ${q.id}: needs itself`); }));
 const state = {};
@@ -115,6 +117,8 @@ if (decDir && existsSync(decDir)) for (const f of readdirSync(decDir).filter(f =
   dec[f.slice(0, -5)] = doc.data && doc.data.state ? doc.data : doc;
 }
 const done = id => dec[id] && dec[id].state === "decided";
+const SPEC = (F.decisions && F.decisions.spec) || "spec";
+const FITL = { in: "in", fits: "fits", against: "against", none: "not in" };
 const plain = s => String(s || "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 const blocks = id => CH.filter(c => arr(c.waits).includes(id)).map(c => c.id);
 const open = Q.filter(q => !done(q.id));
@@ -127,8 +131,9 @@ const card = q => {
   out.push("", `## ${q.n} · ${plain(q.t)}`, "", `slug \`${q.id}\` · ${side(q.side)} decides` + (blocks(q.id).length ? ` · blocks ${blocks(q.id).join(", ")}` : "") + (arr(q.needs).length ? ` · after ${q.needs.map(w => QBY[w].n + (done(w) ? " ✓" : "")).join(", ")}` : ""));
   if (dec[q.id] && dec[q.id].state === "open") out.push("", `Reopened${dec[q.id].note ? ": " + dec[q.id].note : ""}`);
   if (q.ctx) out.push("", plain(q.ctx));
+  if (q.spec) out.push("", `${SPEC}: ${plain(q.spec)}`);
   out.push("");
-  q.opts.forEach(([k, label, note]) => out.push(`- **${k}** ${plain(label)}${k === q.rec ? " (recommended)" : ""}${note ? ": " + plain(note) : ""}`));
+  q.opts.forEach(([k, label, note, fit]) => out.push(`- **${k}** ${plain(label)}${k === q.rec ? " (recommended)" : ""}${fit ? ` [${FITL[fit]} ${SPEC}]` : ""}${note ? ": " + plain(note) : ""}`));
   if (q.why) out.push("", `Why recommended: ${plain(q.why)}`);
 };
 if (ready.length) { out.push("", "---", "", "# Ready to ask"); ready.forEach(card); }
