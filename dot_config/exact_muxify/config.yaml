@@ -15,11 +15,6 @@ sessions:
 ui:
   font_size: 14
 
-# 3 In Play places: the Topics you're working on. Other open Topics wait on
-# the Bench; Pinned Topics and Guests don't count toward the 3
-topics:
-  in_play: 3
-
 command_palettes:
   - name: Go to…
     keybinding: cmd+p
@@ -41,6 +36,10 @@ keybindings:
   browser_forward: cmd+alt+right
   # cmd+shift+brackets above take these from select_prev/next_tab, which
   # keep ctrl+shift+tab / ctrl+tab
+  # Move the Bench line, next to move_topic_up/down (cmd+alt+up/down); no
+  # defaults. cmd+shift+up/down stay Ghostty's jump_to_prompt
+  raise_bench_line: cmd+alt+shift+up
+  lower_bench_line: cmd+alt+shift+down
 
 # Logs freezes, CPU and errors to ~/Library/Logs/Muxify
 diagnostics:
