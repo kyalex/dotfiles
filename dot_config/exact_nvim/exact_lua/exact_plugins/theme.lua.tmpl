@@ -44,6 +44,8 @@ return {
       require("gruvbox").setup({})
 {{- else if eq .theme.preset "catppuccin" }}
       require("catppuccin").setup({ background = { dark = "mocha", light = "latte" } })
+{{- else if eq .theme.preset "ayu" }}
+      require("ayu").setup({ mirage = true })
 {{- end }}
       vim.cmd.colorscheme("{{ $p.nvim.colorscheme }}")
       pcall(function()

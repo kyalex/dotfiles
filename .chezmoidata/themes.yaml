@@ -1,5 +1,5 @@
 theme:
-  preset: gruvbox
+  preset: ayu
 
 presets:
   onedark:
@@ -98,3 +98,35 @@ presets:
       inactive: "#9ca0b0"
       border: "#ccd0da"
       selection: "#bcc0cc"
+  ayu:
+    ghostty: { dark: "Ayu Mirage", light: "Ayu Light" }
+    delta: { dark: "ansi", light: "GitHub" }
+    nvim: { plugin: "Shatur/neovim-ayu", colorscheme: "ayu" }
+    dark:
+      bg: "#1f2430"
+      fg: "#cccac2"
+      accent: "#73d0ff"
+      blue: "#73d0ff"
+      green: "#d5ff80"
+      yellow: "#ffd173"
+      orange: "#ffad66"
+      red: "#f28779"
+      magenta: "#dfbfff"
+      cyan: "#95e6cb"
+      inactive: "#707a8c"
+      border: "#4a505a"
+      selection: "#274364"
+    light:
+      bg: "#f8f9fa"
+      fg: "#5c6166"
+      accent: "#399ee6"
+      blue: "#399ee6"
+      green: "#86b300"
+      yellow: "#f2ae49"
+      orange: "#fa8d3e"
+      red: "#f07171"
+      magenta: "#a37acc"
+      cyan: "#4cbf99"
+      inactive: "#8a9199"
+      border: "#cccfd3"
+      selection: "#d3e1f5"
