@@ -1,0 +1,19 @@
+{{- $trustedWorkspaces := list -}}
+{{- $settings := joinPath .chezmoi.destDir ".gemini" "antigravity-cli" "settings.json" -}}
+{{- if stat $settings -}}
+{{-   $trustedWorkspaces = get (include $settings | mustFromJson) "trustedWorkspaces" | default (list) -}}
+{{- end -}}
+{
+  "altScreenMode": "always",
+  "statusLine": {
+    "type": "",
+    "command": "",
+    "enabled": true
+  },
+  "trustedWorkspaces": {{ $trustedWorkspaces | toPrettyJson | indent 2 | trim }},
+  "usageIndicators": [
+    "context",
+    "quota",
+    "reset"
+  ]
+}
