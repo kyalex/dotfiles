@@ -1,4 +1,5 @@
--- Managed by chezmoi: edit ~/.local/share/chezmoi/dot_config/exact_rex/init.lua
+{{- $p := index .presets .theme.preset -}}
+-- Managed by chezmoi: edit ~/.local/share/chezmoi/dot_config/exact_rex/init.lua.tmpl
 -- Then: chezmoi apply ~/.config/rex && rex config reload
 
 -- cmd+p: go to an open session, or start one in a project folder.
@@ -48,3 +49,29 @@ rex.action{
 }
 rex.bind("cmd+p", "go_to_project")
 
+-- Rex keeps its look in app settings, not in this file. Run this action once per
+-- machine and after changing the theme preset. Values mirror Ghostty's config
+-- (dot_config/exact_ghostty/config.tmpl); the sidebar mirrors Muxify's ui.font_size.
+rex.action{
+  name  = "apply_ghostty_look",
+  title = "Apply Ghostty Look",
+  run   = function()
+    local themes = "/Applications/Ghostty.app/Contents/Resources/ghostty/themes/"
+    rex.client.queue("client.theme.import", { path = themes .. "{{ $p.ghostty.light }}" })
+    rex.client.queue("client.theme.import", { path = themes .. "{{ $p.ghostty.dark }}" })
+
+    local function set(setting, value)
+      rex.client.queue("client.setting." .. setting, { value = value })
+    end
+    set("themes.light.palette", "{{ $p.ghostty.light }}")
+    set("themes.dark.palette", "{{ $p.ghostty.dark }}")
+    set("interface.appearance.scheme", "auto")
+    set("interface.window.sidebar_text_size", 14)
+    set("terminal.typography.font", "JetBrains Mono")
+    set("terminal.typography.size", 18)
+    set("terminal.advanced_fonts.smoothing", true)
+    set("terminal.advanced_fonts.character_spacing", "-5%")
+    set("terminal.advanced_fonts.bold_italic", "bold_only")
+    set("terminal.colors.display_p3", true)
+  end,
+}
