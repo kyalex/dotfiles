@@ -1,4 +1,5 @@
 {
+  "agentPushNotifEnabled": true,
   "autoMemoryEnabled": false,
   "effortLevel": "xhigh",
   "enabledPlugins": {
@@ -115,6 +116,15 @@
       {
         "hooks": [
           {
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
             "command": "pop pane set-status clear 2>/dev/null || true",
             "type": "command"
           }
@@ -187,7 +197,8 @@
       }
     ]
   },
-  "model": "opus",
+  "inputNeededNotifEnabled": true,
+  "model": "claude-opus-5-6",
   "modelSettings": {
     "claude-fable-5-1": {
       "effortLevel": "xhigh"
@@ -199,6 +210,9 @@
       "effortLevel": "xhigh"
     },
     "claude-opus-5-5": {
+      "effortLevel": "xhigh"
+    },
+    "claude-opus-5-6": {
       "effortLevel": "xhigh"
     },
     "claude-sonnet-5-5": {

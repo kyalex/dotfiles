@@ -10,6 +10,12 @@ README.md
 # Claude Code's claude.ai skill sync.
 .claude/skills/synced
 
+# Installed by `rex skill setup`.
+.claude/skills/rex
+
+# Removed skills are moved here.
+.claude/skills/.trash
+
 # ~/.config/zed is an exact directory. Zed creates these on every launch: its
 # prompt library database and the user themes folder.
 .config/zed/prompts
