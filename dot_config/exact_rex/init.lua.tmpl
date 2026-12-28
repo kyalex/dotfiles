@@ -49,6 +49,14 @@ rex.action{
 }
 rex.bind("cmd+p", "go_to_project")
 
+-- Font keys change the default size, not one pane's, so new panes open at the same size.
+-- cmd+0 goes back to the size apply_ghostty_look sets.
+local font_size = "client.setting.terminal.typography.size"
+rex.bind("cmd+-", font_size, { decrease = 1 })
+rex.bind("cmd+=", font_size, { increase = 1 })
+rex.bind("shift+cmd+=", font_size, { increase = 1 })
+rex.bind("cmd+[Digit0]", font_size, { value = 18 })
+
 -- Rex keeps its look in app settings, not in this file. Run this action once per
 -- machine and after changing the theme preset. Values mirror Ghostty's config
 -- (dot_config/exact_ghostty/config.tmpl); the sidebar mirrors Muxify's ui.font_size.
