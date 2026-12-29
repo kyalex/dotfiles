@@ -49,6 +49,29 @@ rex.action{
 }
 rex.bind("cmd+p", "go_to_project")
 
+-- cmd+g: lazygit in a floating pane, in the focused pane's folder.
+rex.action{
+  name  = "lazygit",
+  title = "Lazygit",
+  run   = function(ctx)
+    local terminal, err = rex.call("com.superlogical.terminal.process", { session_id = ctx.session_id, block_id = ctx.block_id })
+    if err then error(err, 0) end
+
+    local _, layer_err = rex.call("session.new_layer", {
+      session_id = ctx.session_id,
+      bounds = { 0.05, 0.05, 0.9, 0.9 },
+      focus = true,
+      layout = rex.layout.block{
+        flavor = "com.superlogical.terminal.shell",
+        -- zsh -i: lazygit is a .zshrc function that picks the light or dark theme.
+        options = { command = { "zsh", "-ic", "lazygit" }, cwd = terminal.foreground.cwd },
+      },
+    })
+    if layer_err then error(layer_err, 0) end
+  end,
+}
+rex.bind("cmd+g", "lazygit")
+
 -- Font keys change the default size, not one pane's, so new panes open at the same size.
 -- cmd+0 goes back to the size apply_ghostty_look sets.
 local font_size = "client.setting.terminal.typography.size"
